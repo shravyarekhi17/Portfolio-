@@ -1,67 +1,537 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PORTFOLIO</title>
-    <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shravya Rekhi | Portfolio</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital@0;1&display=swap" rel="stylesheet">
-</head>
-<body>
-<!-- NAVBAR STARTS HERE ALSO NEAR MY NAME <!LOGO LIKE THE LITTLE ICON RIGHT THERE I FIRST CODED i.fas.fa.gem and then i pressed TAB to creat the i tag next to the SHRAVYA REKHI--> 
-    <nav class="navbar">
-        <div class="navbar__container">
-            <a href="index.html" id="navbar__logo"><i class="fas fa ge"></i>Portfolio
-            </a> 
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
-            </div>
-            <ul class="navbar__menu">
-                <li class="navbar__item">
-                    <a href="index.html" class="navbar__links">Home</a>
-                </li>
-                <li class="navbar__item">
-                    <a href="projects.html" class="navbar__links">Projects</a>
-                </li>
-                 <li class="navbar__item">
-                    <a href="aboutme.html" class="navbar__links"> About Me </a>
-                </li>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
 
-                <li class="navbar__btn">
-                    <a href="contactinfo.html" class="button">Contact Information</a>
-                </li>
-            </ul>
-        </div>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#f3f0e8;color:#26372c;font-family:'DM Sans',sans-serif}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer}
+
+/* FIRST PAGE */
+#intro{
+position:fixed;inset:0;z-index:100;
+display:grid;place-items:center;text-align:center;
+background:linear-gradient(90deg,rgba(8,18,13,.65),rgba(8,18,13,.48)),
+url('https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=2200&q=90') center/cover;
+color:#f3f0e8;
+}
+.intro-content{padding:25px}
+.eyebrow{font-size:10px;letter-spacing:3px;color:#a17b4e;text-transform:uppercase;font-weight:600}
+#intro .eyebrow{color:#d3bd91}
+#intro h1{font:400 clamp(48px,8vw,90px)/1.05 'Playfair Display',serif;margin:25px 0}
+#intro h1 span{color:#cdb68b}
+.intro-subtitle{font-size:13px;letter-spacing:1px;color:#deded4;margin-bottom:35px}
+#enter{
+padding:17px 32px;background:#c9b48c;color:#182019;
+border:1px solid #d7c59e;font-size:10px;letter-spacing:2px;
+transition:.25s
+}
+#enter:hover{background:#eee0c2;transform:translateY(-3px)}
+
+/* PORTFOLIO */
+#portfolio{display:none}
+.section-width{width:min(1160px,88%);margin:auto}
+.navbar{
+height:76px;display:flex;justify-content:space-between;align-items:center;
+padding:0 6%;position:sticky;top:0;z-index:20;
+background:#f3f0e8ed;backdrop-filter:blur(12px);
+border-bottom:1px solid #dedbd1;
+}
+.logo{font:600 21px 'Playfair Display',serif}
+.logo span{color:#a17b4e}
+.nav-links{display:flex;align-items:center;gap:27px}
+.nav-links a{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#596459}
+.nav-links a:hover{color:#a17b4e}
+.contact-nav{border:1px solid #879184;padding:12px 16px}
+
+/* HERO */
+.hero{
+min-height:620px;padding:95px 0;
+display:grid;grid-template-columns:1.1fr .9fr;gap:7%;
+align-items:center;
+}
+.hero h2{
+font:400 clamp(48px,6.5vw,80px)/1 'Playfair Display',serif;
+letter-spacing:-2px;margin:25px 0;color:#263d31;
+}
+.hero h2 em{color:#9b8b70}
+.hero-description{font-size:14px;line-height:1.9;color:#667064;max-width:540px}
+.hero-tags{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.hero-tags span{font-size:9px;letter-spacing:1px;border:1px solid #d4d0c5;padding:11px;color:#596459}
+.hero-art{
+height:420px;background:#e3e0d5;display:flex;align-items:flex-end;
+padding:30px;position:relative;overflow:hidden;
+}
+.hero-art:before,.hero-art:after{
+content:"";position:absolute;border:1px solid #b3b5a4;border-radius:50%;
+width:350px;height:350px;top:-110px;right:-70px
+}
+.hero-art:after{width:240px;height:240px;top:-50px;right:-15px}
+.art-card{background:#faf9f3;padding:30px;width:100%;position:relative;z-index:1}
+.art-card>p{font-size:9px;letter-spacing:2px;color:#777e70}
+.art-card h3{font:400 45px/1.1 'Playfair Display',serif;margin:35px 0;color:#263d31}
+.art-divider{height:1px;background:#dedbd1;margin:22px 0}
+.art-footer{display:flex;justify-content:space-between;font-size:9px;letter-spacing:1px;color:#697164}
+
+/* SECTIONS */
+.section{padding:100px 0}
+.section-heading{margin-bottom:45px}
+.section-heading h2{font:400 clamp(38px,4.5vw,57px) 'Playfair Display',serif;margin-top:14px;color:#263d31}
+.section-description{font-size:13px;color:#74796e;line-height:1.8;margin-top:15px;max-width:450px}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:12%;align-items:center}
+.about-visual{background:#263d31;color:#f3f0e8;padding:35px;min-height:270px;display:flex;flex-direction:column;justify-content:space-between}
+.big-text{font:400 75px/.9 'Playfair Display',serif;color:#d5c7a9}
+.about-visual p:last-child{font-size:10px;letter-spacing:2px;line-height:1.8}
+.about-text{font-size:14px;line-height:2;color:#60685e}
+.about-text p{margin-bottom:18px}
+
+/* PROJECTS */
+.projects-section{background:#e9e6dc}
+.project-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.project-card{background:#fbfaf6;cursor:pointer;transition:.3s}
+.project-card:hover{transform:translateY(-6px);box-shadow:0 20px 40px #263d3118}
+.project-image{
+height:300px;display:flex;justify-content:center;align-items:center;
+padding:25px;overflow:hidden
+}
+.tradelens{background:#172b28}
+.klystric{background:#e3e5dc}
+.lawez{background:#d8e2dc}
+.resumatch{background:#e8dfd0}
+.project-info{padding:25px 28px 30px;display:flex;justify-content:space-between;gap:15px}
+.project-info p{font-size:9px;letter-spacing:2px;color:#a17b4e}
+.project-info h3{font:400 29px 'Playfair Display',serif;margin:9px 0;color:#263d31}
+.project-info span:not(.arrow){font-size:11px;color:#74796e}
+.arrow{font-size:24px;color:#a17b4e;transition:.2s}
+.project-card:hover .arrow{transform:translate(4px,-4px)}
+
+/* PROJECT PREVIEW DESIGNS */
+.dashboard{width:100%;background:#f6f6ef;padding:18px;box-shadow:0 15px 40px #0005;transform:rotate(-2deg)}
+.dashboard-top{font-size:8px;letter-spacing:2px;color:#526154;border-bottom:1px solid #ddd;padding-bottom:12px}
+.dashboard h3{font:600 17px 'DM Sans';margin:15px 0;color:#243c30}
+.dashboard-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.dashboard-stats div{background:#e9eee8;padding:10px}
+.dashboard-stats small{font-size:7px;display:block;color:#738076}
+.dashboard-stats strong{font-size:12px;display:block;margin-top:5px;color:#263d31}
+.dashboard svg{width:100%;height:100px;margin-top:12px}
+
+.architecture{background:#fafaf6;padding:27px;width:90%;box-shadow:0 15px 40px #0002;transform:rotate(2deg)}
+.architecture>p,.legal-preview>p,.resume-preview>p{font-size:8px;letter-spacing:2px;color:#8b805f}
+.architecture h3{font:400 30px 'Playfair Display';margin:20px 0;color:#263d31}
+.architecture-boxes{display:flex;gap:8px}
+.architecture-boxes span{flex:1;border:1px solid #d9dfd5;padding:12px 5px;text-align:center;font-size:9px;line-height:2;color:#526154}
+
+.legal-preview{background:#fafaf6;padding:27px;width:90%;box-shadow:0 15px 40px #0002}
+.legal-preview h3{font:400 31px 'Playfair Display';margin:20px 0;color:#263d31}
+.legal-steps{display:flex;gap:8px;flex-wrap:wrap}
+.legal-steps span{background:#e9eee8;padding:12px;font-size:8px;color:#526154}
+
+.resume-preview{background:#fffdfa;padding:27px;width:90%;box-shadow:0 15px 40px #0002}
+.resume-preview h3{font:400 29px 'Playfair Display';margin:20px 0;color:#51412d}
+.match-row{display:flex;align-items:center;gap:15px;padding:12px;border:1px solid #e8e1d5;margin-top:8px;font-size:9px;color:#766b5b}
+.match-row strong{font-size:19px;color:#718a70}
+
+/* SKILLS */
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px 25px}
+.skill-card{border-top:1px solid #bdbdaf;padding-top:23px}
+.skill-card h3{font:400 24px 'Playfair Display';margin-bottom:14px;color:#263d31}
+.skill-card p{font-size:12px;line-height:2;color:#687064}
+
+/* EXPERIENCE */
+.experience-section{background:#263d31;color:#f3f0e8}
+.experience-section .eyebrow{color:#d4b98c}
+.experience-section h2{color:#f3f0e8}
+.job{
+display:grid;grid-template-columns:170px 1fr 170px;gap:25px;
+padding:30px 0;border-top:1px solid #627365;
+}
+.job:last-child{border-bottom:1px solid #627365}
+.job-date{font-size:10px;letter-spacing:1px;color:#c8c9b8}
+.job h3{font:400 25px 'Playfair Display';margin-bottom:10px}
+.job p{font-size:12px;line-height:1.9;color:#d0d7ca}
+.job-company{text-align:right;font-size:10px;line-height:1.8;letter-spacing:1px;color:#d2c5a6}
+
+/* EDUCATION */
+.education-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:25px}
+.edu-card,.cert-card{padding:32px;background:#e8e5db;border:1px solid #d8d4c8}
+.cert-card{background:#fbfaf6}
+.edu-card h3,.cert-card h3{font:400 27px 'Playfair Display';margin:15px 0;color:#263d31}
+.edu-card p,.cert-card p{font-size:12px;line-height:2;color:#697064}
+.cert-mark{font:400 45px 'Playfair Display';color:#a17b4e}
+
+/* CONTACT */
+.contact{background:#e4e0d5;padding:85px 0}
+.contact-inner{display:flex;justify-content:space-between;align-items:center;gap:25px}
+.contact h2{font:400 clamp(38px,5vw,58px) 'Playfair Display';margin:15px 0;color:#263d31}
+.contact p{font-size:13px;line-height:1.8;color:#687064}
+.contact-button{background:#263d31;color:#f3f0e8;padding:17px 23px;font-size:10px;letter-spacing:2px;white-space:nowrap}
+.contact-button:hover{background:#49634f}
+footer{padding:25px 6%;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;font-size:9px;letter-spacing:1px;color:#74786e}
+
+/* PROJECT POPUP */
+.modal{
+display:none;position:fixed;inset:0;background:#14241cdd;
+z-index:200;align-items:center;justify-content:center;padding:20px
+}
+.modal.open{display:flex}
+.modal-content{background:#fbfaf6;width:min(650px,100%);padding:45px;position:relative;max-height:90vh;overflow:auto}
+.modal-close{position:absolute;right:20px;top:15px;border:none;background:none;font-size:27px;color:#263d31}
+.modal-content h2{font:400 42px 'Playfair Display';color:#263d31;margin:15px 0}
+.modal-content p{font-size:13px;line-height:1.9;color:#626b60}
+.modal-stack{font-size:10px;line-height:2;color:#a17b4e;letter-spacing:1px;margin-top:22px}
+
+/* RESPONSIVE */
+@media(max-width:800px){
+.nav-links{gap:12px}
+.nav-links a{font-size:8px}
+.hero{grid-template-columns:1fr;padding:75px 0}
+.hero-art{height:330px}
+.about-grid,.education-grid{grid-template-columns:1fr;gap:25px}
+.job{grid-template-columns:120px 1fr}
+.job-company{grid-column:2;text-align:left}
+}
+@media(max-width:600px){
+.navbar{height:auto;padding:18px 6%}
+.nav-links{display:none}
+.hero h2{font-size:54px}
+.section{padding:75px 0}
+.project-grid,.skills-grid{grid-template-columns:1fr}
+.project-image{height:250px}
+.job{grid-template-columns:1fr;gap:10px}
+.job-company{grid-column:1}
+.contact-inner{display:block}
+.contact-button{display:inline-block;margin-top:22px}
+.modal-content{padding:30px 23px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ORIGINAL FOREST OPENING PAGE -->
+<div id="intro">
+    <div class="intro-content">
+        <p class="eyebrow">WELCOME TO MY WORLD</p>
+        <h1>Beyond the <span>ordinary.</span></h1>
+        <p class="intro-subtitle">A journey through creativity, technology and ideas.</p>
+        <button id="enter">BEGIN THE JOURNEY ↗</button>
+    </div>
+</div>
+
+<!-- PORTFOLIO -->
+<main id="portfolio">
+
+<nav class="navbar">
+    <a href="#home" class="logo">Shravya<span>.</span></a>
+    <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#work">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#contact" class="contact-nav">Contact ↗</a>
     </div>
 </nav>
-<!--HERO SECTION STARTS HERE -->
-<div class="main">
-    <div class="main__container">
-        <h1>Hello! I am Shravya Rekhi.</h1>
-        <h2>A Computer Science & Financial Math Student @ Wilfrid Laurier University.</h2>
-        <p>Welcome to my personal website! Here, you can find information about my projects, skills, and interests. Feel free to explore and connect with me!</p>
-        <a href="projects.html" class="main__btn">Projects</a>
+
+<section class="hero section-width" id="home">
+    <div>
+        <p class="eyebrow">COMPUTER SCIENCE · FINANCIAL MATHEMATICS</p>
+        <h2>Building at the<br>intersection of<br><em>logic & possibility.</em></h2>
+        <p class="hero-description">
+            Hi, I'm Shravya Rekhi. A Computer Science student
+            at Wilfrid Laurier University with a minor in
+            Financial Mathematics. I enjoy exploring technology,
+            developing ideas and building solutions through
+            software, data and artificial intelligence.
+        </p>
+        <div class="hero-tags">
+            <span>WILFRID LAURIER UNIVERSITY</span>
+            <span>AWS CERTIFIED</span>
         </div>
-        <div class="main_img--container">
-            <img src="images/pic2.jpg" alt="pic" id="main_img"/>
+    </div>
+
+    <div class="hero-art">
+        <div class="art-card">
+            <p>PERSONAL PORTFOLIO ·</p>
+            <h3>Curiosity<br>into creation.</h3>
+            <div class="art-divider"></div>
+            <div class="art-footer">
+                <span>SOFTWARE</span><span>DATA</span><span>SYSTEMS</span>
+            </div>
         </div>
-        
-    </div> 
- 
+    </div>
+</section>
 
+<section class="section section-width" id="about">
+    <div class="section-heading">
+        <p class="eyebrow">01 — INTRODUCTION</p>
+        <h2>About me.</h2>
+    </div>
 
+    <div class="about-grid">
+        <div class="about-visual">
+            <p class="big-text">CS<br>+ FM</p>
+            <p>COMPUTER SCIENCE<br>FINANCIAL MATHEMATICS</p>
+        </div>
 
+        <div class="about-text">
+            <p>I'm currently pursuing a BSc Honours in Computer Science with a minor in Financial Mathematics at Wilfrid Laurier University.</p>
+            <p>I enjoy understanding how technology works and finding ways to make it useful, whether that means building applications, working with data or connecting different systems.</p>
+            <p>Through projects, hackathons and work experience, I've explored full-stack development, machine learning integrations, financial analytics and operational data.</p>
+            <p>I'm particularly interested in software engineering, cloud technologies, AI and fintech.</p>
+        </div>
+    </div>
+</section>
 
+<section class="projects-section section" id="work">
+<div class="section-width">
+    <div class="section-heading">
+        <p class="eyebrow">02 — SELECTED WORK</p>
+        <h2>Things I've built.</h2>
+        <p class="section-description">A collection of projects, experiments and ideas brought to life through technology. Click to explore.</p>
+    </div>
 
- 
+    <div class="project-grid">
 
+        <article class="project-card" onclick="openProject('tradelens')">
+            <div class="project-image tradelens">
+                <div class="dashboard">
+                    <div class="dashboard-top">TRADELENS / PORTFOLIO</div>
+                    <h3>Portfolio performance</h3>
+                    <div class="dashboard-stats">
+                        <div><small>PORTFOLIO VALUE</small><strong>$100,000</strong></div>
+                        <div><small>ASSETS</small><strong>12</strong></div>
+                        <div><small>STRATEGY</small><strong>Balanced</strong></div>
+                    </div>
+                    <svg viewBox="0 0 400 100" preserveAspectRatio="none">
+                        <path d="M0 80 C40 70 60 75 100 50 S160 70 200 40 S260 50 300 25 S360 40 400 5" fill="none" stroke="#6c9d79" stroke-width="3"/>
+                    </svg>
+                </div>
+            </div>
+            <div class="project-info">
+                <div><p>FINANCIAL TECHNOLOGY</p><h3>TradeLens</h3><span>Portfolio analytics and investment tools.</span></div>
+                <span class="arrow">↗</span>
+            </div>
+        </article>
 
+        <article class="project-card" onclick="openProject('klystric')">
+            <div class="project-image klystric">
+                <div class="architecture">
+                    <p>KLYSTRIC / SYSTEM ARCHITECTURE</p>
+                    <h3>Intelligence,<br>connected.</h3>
+                    <div class="architecture-boxes">
+                        <span>GO<br>AGENT</span>
+                        <span>PYTHON<br>ML ENGINE</span>
+                        <span>FASTAPI<br>BACKEND</span>
+                    </div>
+                </div>
+            </div>
+            <div class="project-info">
+                <div><p>AI · SOFTWARE DEVELOPMENT</p><h3>Klystric</h3><span>Connecting agents and machine learning.</span></div>
+                <span class="arrow">↗</span>
+            </div>
+        </article>
 
+        <article class="project-card" onclick="openProject('lawez')">
+            <div class="project-image lawez">
+                <div class="legal-preview">
+                    <p>LAWEZ · LEGAL NAVIGATION</p>
+                    <h3>Find a clearer<br>next step.</h3>
+                    <div class="legal-steps">
+                        <span>01 · SHARE</span><span>02 · UNDERSTAND</span><span>03 · CONNECT</span>
+                    </div>
+                </div>
+            </div>
+            <div class="project-info">
+                <div><p>ELLEHACKS · 2026</p><h3>LawEz</h3><span>AI-assisted legal navigation for newcomers.</span></div>
+                <span class="arrow">↗</span>
+            </div>
+        </article>
+
+        <article class="project-card" onclick="openProject('resumatch')">
+            <div class="project-image resumatch">
+                <div class="resume-preview">
+                    <p>RESUMATCH / MATCH REPORT</p>
+                    <h3>Your next opportunity.</h3>
+                    <div class="match-row"><strong>92%</strong><span>Software Developer Intern</span></div>
+                    <div class="match-row"><strong>86%</strong><span>Data Analyst Intern</span></div>
+                </div>
+            </div>
+            <div class="project-info">
+                <div><p>LAURIER HACKATHON · 2026</p><h3>ResuMatch</h3><span>AI-powered resume and job matching.</span></div>
+                <span class="arrow">↗</span>
+            </div>
+        </article>
+
+    </div>
+</div>
+</section>
+
+<section class="section section-width" id="skills">
+    <div class="section-heading">
+        <p class="eyebrow">03 — TOOLKIT</p>
+        <h2>Skills & technologies.</h2>
+    </div>
+
+    <div class="skills-grid">
+        <div class="skill-card"><h3>Programming</h3><p>Python · C++ · C · Go · Java · JavaScript · SQL · MATLAB · R</p></div>
+        <div class="skill-card"><h3>Development</h3><p>React · TypeScript · HTML · CSS · FastAPI · REST APIs · Git · GitHub</p></div>
+        <div class="skill-card"><h3>Data & Analytics</h3><p>Excel · VBA · Tableau · DBeaver · Pandas · NumPy · Database Management</p></div>
+        <div class="skill-card"><h3>Cloud</h3><p>AWS EC2 · S3 · IAM · VPC · RDS · Lambda · CloudFront · Route 53</p></div>
+        <div class="skill-card"><h3>Tools</h3><p>Microsoft 365 · MobaXterm · WinSCP · Visual Studio Code</p></div>
+        <div class="skill-card"><h3>Areas of Interest</h3><p>Software Engineering · AI / ML · Fintech · Cloud · Data Systems · Product Development</p></div>
+    </div>
+</section>
+
+<section class="section experience-section" id="experience">
+<div class="section-width">
+    <div class="section-heading">
+        <p class="eyebrow">04 — EXPERIENCE</p>
+        <h2>Where I've contributed.</h2>
+    </div>
+
+    <div class="job">
+        <div class="job-date">MAY — AUG 2026</div>
+        <div><h3>Warehouse Associate</h3><p>Processed and verified 200+ orders per shift using scanning and inventory systems. Investigated order and inventory discrepancies while supporting shipping, receiving and fulfilment operations.</p></div>
+        <div class="job-company">KUEHNE+NAGEL<br>MISSISSAUGA, ON</div>
+    </div>
+
+    <div class="job">
+        <div class="job-date">MAY — AUG 2025</div>
+        <div><h3>Web Developer & Operations Assistant</h3><p>Developed an internal business website using HTML, CSS and JavaScript. Managed 100–500 purchasing and operational records, including purchase orders, invoices and delivery documentation.</p></div>
+        <div class="job-company">SMARTLINE<br>MISSISSAUGA, ON</div>
+    </div>
+
+    <div class="job">
+        <div class="job-date">JUL 2023 — JAN 2025</div>
+        <div><h3>Sales Associate</h3><p>Provided tailored product recommendations, exceeded individual sales targets and collaborated with store teams to support inventory and daily operations.</p></div>
+        <div class="job-company">TOMMY HILFIGER<br>HALTON HILLS, ON</div>
+    </div>
+</div>
+</section>
+
+<section class="section section-width" id="education">
+    <div class="section-heading">
+        <p class="eyebrow">05 — EDUCATION & CREDENTIALS</p>
+        <h2>Learning in progress.</h2>
+    </div>
+
+    <div class="education-grid">
+        <div class="edu-card">
+            <p class="eyebrow">2024 — PRESENT</p>
+            <h3>Wilfrid Laurier University</h3>
+            <p>BSc Honours Computer Science<br>Minor in Financial Mathematics<br><br>Waterloo, Ontario</p>
+        </div>
+
+        <div class="cert-card">
+            <div class="cert-mark">AWS</div>
+            <p class="eyebrow">CERTIFICATION</p>
+            <h3>Cloud Practitioner</h3>
+            <p>Amazon Web Services · CLF-C02<br><br>Foundational knowledge of cloud concepts, AWS services, security, architecture and pricing.</p>
+        </div>
+    </div>
+</section>
+
+<section class="contact" id="contact">
+<div class="section-width contact-inner">
+    <div>
+        <p class="eyebrow">06 — GET IN TOUCH</p>
+        <h2>Let's connect.</h2>
+        <p>Interested in technology, thoughtful products and opportunities to keep learning.</p>
+    </div>
+    <a class="contact-button" href="mailto:rekh7129@mylaurier.ca">EMAIL SHRAVYA ↗</a>
+</div>
+</section>
+
+<footer>
+    <span>© 2026 SHRAVYA REKHI</span>
+    <span>COMPUTER SCIENCE · FINANCIAL MATHEMATICS</span>
+    <a href="#home">BACK TO TOP ↑</a>
+</footer>
+
+</main>
+
+<!-- PROJECT DETAILS POPUP -->
+<div class="modal" id="projectModal" onclick="if(event.target===this)closeProject()">
+    <div class="modal-content">
+        <button class="modal-close" onclick="closeProject()">×</button>
+        <p class="eyebrow" id="modalKicker">PROJECT</p>
+        <h2 id="modalTitle"></h2>
+        <p id="modalDescription"></p>
+        <div class="modal-stack" id="modalStack"></div>
+    </div>
+</div>
+
+<script>
+const projects = {
+    tradelens:{
+        kicker:"FINANCIAL TECHNOLOGY · 2026",
+        title:"TradeLens",
+        description:"TradeLens is an interactive financial analytics dashboard designed to help users explore market information and manage investment portfolios. Built using React, TypeScript and Vite, the platform includes a portfolio builder, stock visualizations, watchlists and risk analytics. The project also uses a Python FastAPI backend with NumPy and Pandas.",
+        stack:"REACT · TYPESCRIPT · VITE · RECHARTS · PYTHON · FASTAPI · NUMPY · PANDAS"
+    },
+
+    klystric:{
+        kicker:"AI · SOFTWARE DEVELOPMENT",
+        title:"Klystric",
+        description:"Klystric combines a Go-based agent with a Python machine-learning engine and a FastAPI backend. The project focuses on connecting different application components and integrating machine-learning functionality with backend services.",
+        stack:"GO · PYTHON · MACHINE LEARNING · FASTAPI"
+    },
+
+    lawez:{
+        kicker:"ELLEHACKS · FEBRUARY 2026",
+        title:"LawEz",
+        description:"LawEz was developed as a team project at ElleHacks. It is an AI-assisted legal navigation concept designed to help newcomers understand potential next steps through guided legal routing and multilingual translation.",
+        stack:"AI · GUIDED WORKFLOWS · TRANSLATION · LEGAL RESOURCE ROUTING"
+    },
+
+    resumatch:{
+        kicker:"LAURIER HACKATHON · MARCH 2026",
+        title:"ResuMatch",
+        description:"ResuMatch is an AI-powered job-matching prototype that connects resume information with relevant job opportunities. The project uses Python, JavaScript and the Groq API to support resume analysis and matching.",
+        stack:"PYTHON · JAVASCRIPT · GROQ API · API INTEGRATION"
+    }
+};
+
+function openProject(name){
+    const project=projects[name];
+    document.getElementById("modalKicker").textContent=project.kicker;
+    document.getElementById("modalTitle").textContent=project.title;
+    document.getElementById("modalDescription").textContent=project.description;
+    document.getElementById("modalStack").textContent=project.stack;
+
+    document.getElementById("projectModal").classList.add("open");
+    document.body.style.overflow="hidden";
+}
+
+function closeProject(){
+    document.getElementById("projectModal").classList.remove("open");
+    document.body.style.overflow="";
+}
+
+document.getElementById("enter").addEventListener("click",function(){
+    document.getElementById("intro").style.display="none";
+    document.getElementById("portfolio").style.display="block";
+    document.body.style.overflow="auto";
+    window.scrollTo(0,0);
+});
+
+document.addEventListener("keydown",function(event){
+    if(event.key==="Escape") closeProject();
+});
+</script>
 
 </body>
 </html>
